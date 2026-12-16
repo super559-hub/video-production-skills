@@ -1,0 +1,12 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Z,Source Han Serif SC Heavy,126,&H00FAFDFF,&H00FFFFFF,&H55110A09,&H35000000,900,0,0,0,100,100,0,0,1,1.1,5,2,0,0,510,1
+Style: E,Georgia,54,&H00FCFEFF,&H00FFFFFF,&H49110A09,&H41000000,-1,0,0,0,100,100,0,0,1,1.35,3,2,0,0,459,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
