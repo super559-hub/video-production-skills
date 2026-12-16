@@ -1,0 +1,4 @@
+interface:
+  display_name: "夏梅老师 · 留学规划口播"
+  short_description: "剪辑夏梅原声口播，制作双语字幕、连续画板与三款大字宋体纯人物封面"
+  default_prompt: "用 $xiamei-video-editor 按夏梅老师的样片剪辑这批口播并检查成片。"
