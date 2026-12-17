@@ -1,0 +1,30 @@
+name: Publish Zinobear 1.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/zinobear-v1.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish the approved Zinobear package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          curl -fsSL --retry 3 --max-time 90 'https://drive.usercontent.google.com/download?id=1rx_96t-_bTGfZTID5eDgY4q20L2Lt3jC&export=download&confirm=t' -o zinobear-design.zip
+          echo '0339cefe73e483e96dae39b694aca5bd887ac293b88720f5aee376c8a8a4a6df  zinobear-design.zip' | sha256sum -c -
+          test ! -e zinobear-design
+          unzip -q zinobear-design.zip 'zinobear-design/*'
+          test -s zinobear-design/SKILL.md
+          test -s zinobear-design/scripts/render.cjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- zinobear-design
+          git commit -m 'Add Zinobear design skill and animated chapter progress bar'
+          git push origin HEAD:main
+          gh release create zinobear-v1.0.0 zinobear-design.zip --target "$(git rev-parse HEAD)" --title 'Zinobear 小熊章节进度条 1.0.0' --notes '下载 zinobear-design.zip，交给 Codex 安装。包含设计手册、原稿、背包熊跑步动画和可修改的章节时间表。'
