@@ -1,0 +1,4 @@
+interface:
+  display_name: "Zinobear 形象设计与校对"
+  short_description: "对照致俄原稿设计角色动作、服装与表情，逐张检查五官和体态"
+  default_prompt: "使用 $zinobear-design 对照原稿完成本次设计并逐张检查角色一致性。"
